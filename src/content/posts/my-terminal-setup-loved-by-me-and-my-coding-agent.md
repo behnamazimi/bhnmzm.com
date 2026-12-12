@@ -35,7 +35,7 @@ So I gave each file one job:
 
 Here is what I put in it. (Explained below the snippet)
 
-```
+```zsh
 export LESS=-FRX
 
 if [[ -n "${CLAUDECODE-}" ]]; then
@@ -69,9 +69,10 @@ This is not real security though. My agents run as me, so they can `cat ~/.zshen
 
 ## `.zprofile`: just PATH
 
-```
+```zsh
 typeset -U path
 path=($HOME/.local/bin /opt/homebrew/bin /opt/homebrew/sbin $path)
+# and other path related stuff
 export PATH
 ```
 
@@ -83,7 +84,7 @@ If an agent can't find a tool that you can, check `.zprofile` and where Claude C
 
 ## `.zshrc`: the guard line
 
-```
+```zsh
 [[ -o interactive && -z "${IS_AGENT-}" ]] || return 0
 
 export ZSH=$HOME/.oh-my-zsh
