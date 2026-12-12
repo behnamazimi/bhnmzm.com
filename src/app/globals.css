@@ -14,6 +14,21 @@
   --code-line: #34324A;
 }
 
+/* syntax highlighting for post code blocks (shiki css-variables theme), on the always-dark code surface */
+:root {
+  --shiki-foreground: var(--color-term);
+  --shiki-background: var(--color-code);
+  --shiki-token-keyword: var(--color-term-keyword);
+  --shiki-token-string: var(--color-term-string);
+  --shiki-token-string-expression: var(--color-term-string);
+  --shiki-token-function: var(--color-term-info);
+  --shiki-token-constant: var(--color-term-warn);
+  --shiki-token-parameter: var(--color-term-error);
+  --shiki-token-comment: var(--color-term-comment);
+  --shiki-token-punctuation: var(--color-term-comment);
+  --shiki-token-link: var(--color-term-info);
+}
+
 [data-theme=night] {
   --ink: #ECE9F5;
   --paper: #14131C;

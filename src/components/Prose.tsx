@@ -1,3 +1,8 @@
+"use client"
+
+import type {MouseEvent} from "react"
+import {useTimeouts} from "@/lib/use-timeouts"
+
 // Tailwind Typography, with its colors pointed at the theme tokens so day and night both work.
 const PROSE = [
     "prose max-w-none",
@@ -9,10 +14,27 @@ const PROSE = [
     "[--tw-prose-th-borders:var(--color-line)] [--tw-prose-td-borders:var(--color-line)]",
     "text-[18px] leading-[1.7] prose-headings:font-display prose-headings:tracking-[-0.02em]",
     "prose-code:rounded prose-code:bg-sunk prose-code:px-1 prose-code:font-mono prose-code:text-[.9em] prose-code:before:content-none prose-code:after:content-none",
-    "prose-pre:border-2 prose-pre:border-ink prose-pre:font-mono prose-pre:[&_code]:bg-transparent prose-pre:[&_code]:p-0",
+    "prose-pre:border-2 prose-pre:border-ink prose-pre:pr-12 prose-pre:font-mono prose-pre:[&_code]:bg-transparent prose-pre:[&_code]:p-0",
     "prose-img:rounded-[14px] prose-img:border-2 prose-img:border-ink",
 ].join(" ")
 
 export function Prose({html}: {html: string}) {
-    return <div className={PROSE} dangerouslySetInnerHTML={{__html: html}}/>
+    const later = useTimeouts()
+
+    // One listener for every copy button the markdown renderer put next to a code block.
+    function copyCode(event: MouseEvent<HTMLDivElement>) {
+        const button = (event.target as Element).closest<HTMLButtonElement>("button[data-copy]")
+        const code = button?.parentElement?.querySelector("pre")?.textContent
+        if (!button || code == null) return
+        navigator.clipboard.writeText(code).then(() => {
+            button.dataset.copied = ""
+            button.ariaLabel = "Copied"
+            later(1500, () => {
+                delete button.dataset.copied
+                button.ariaLabel = "Copy code"
+            })
+        }, () => {}) // copy refused (no permission): the icon just stays as is
+    }
+
+    return <div className={PROSE} onClick={copyCode} dangerouslySetInnerHTML={{__html: html}}/>
 }
