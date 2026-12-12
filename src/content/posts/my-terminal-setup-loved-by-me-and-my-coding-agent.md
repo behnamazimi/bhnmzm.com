@@ -3,9 +3,10 @@ title: 'My Terminal Setup, Loved by Me and My Coding Agent'
 description: 'One guard line at the top of .zshrc keeps my whole setup for me and gives my coding agents a plain, fast shell.'
 order: 90
 created_at: '2026-12-12T12:00:00.000Z'
+image: '/images/posts/my-terminal-setup-loved-by-me-and-my-coding-agent/cover.webp'
 ---
 
-I don't sandbox my all of my coding sessions with Claude Code, so the agents run in my terminal, with my shell and my config, and they absolutely run more commands in there than I do. It means a good terminal setup now has at least two user, me and my agents.
+I don't sandbox all of my coding sessions with Claude Code, it means that the agents run in my terminal, with my shell and my config, and no doubt they run more commands in there than I do. It means a good terminal setup now has at least two user, me and my agents.
 
 I (human) want oh-my-zsh, auto-suggestions, a pretty prompt, fuzzy search, and more and more. And they (agents) want plain output with zero interactivity, and common standard instead of made up aliases of mine. 
 
@@ -76,7 +77,7 @@ path=($HOME/.local/bin /opt/homebrew/bin /opt/homebrew/sbin $path)
 export PATH
 ```
 
-I put PATH and all PATH related stuff in this file bu Why here and not in `.zshenv`? Because on Mac, `/etc/zprofile` runs `path_helper` in every login shell, and it reorders whatever you set before it including `.zshenv`.
+I put PATH and all PATH related stuff in this file but, why here and not in `.zshenv`? Because on Mac, `/etc/zprofile` runs `path_helper` in every login shell, and it reorders whatever you set before it including `.zshenv`.
 
 And agents get it too. Claude Code's zsh is a login shell, so it reads `.zprofile` just like my own tabs do. That also means whatever you put in `.zprofile` runs for every agent shell, because the guard in `.zshrc` doesn't cover it. So I prefer to keep it as small as `.zshenv`, just PATH and all related to it.
 
