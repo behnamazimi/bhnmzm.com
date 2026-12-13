@@ -6,7 +6,7 @@ created_at: '2026-12-12T12:00:00.000Z'
 image: '/images/posts/my-terminal-setup-loved-by-me-and-my-coding-agent/cover.webp'
 ---
 
-I don't sandbox all of my coding sessions with Claude Code, it means that the agents run in my terminal, with my shell and my config, and no doubt they run more commands in there than I do. It means a good terminal setup now has at least two user, me and my agents.
+I don't sandbox all of my coding sessions with [Claude Code](https://code.claude.com/docs/en/overview), it means that the agents run in my terminal, with my shell and my config, and no doubt they run more commands in there than I do. It means a good terminal setup now has at least two user, me and my agents.
 
 I (human) want oh-my-zsh, auto-suggestions, a pretty prompt, fuzzy search, and more and more. And they (agents) want plain output with zero interactivity, and common standard instead of made up aliases of mine. 
 
@@ -26,7 +26,7 @@ So two things happen. My aliases and functions end up in the agent's commands, a
 
 And there is no terminal attached to those commands. That's good sometimes, like git doesn't open a pager without a terminal, so `git log` just prints. But sometimes it's bad, anything that opens an editor like `git commit` without `-m` or `git rebase -i`, can just hang there or fail.
 
-So I gave each file one job:
+So I gave each [zsh startup file](https://zsh.sourceforge.io/Doc/Release/Files.html) one job:
 
 - `.zshenv`: for environment variables. Since every zsh reads it, so it remains tiny and runs no subprocesses.
 - `.zprofile`: for PATH and related stuff.
@@ -56,9 +56,9 @@ else
 fi
 ```
 
-Claude Code sessions do `CLAUDECODE=1` on everything they spawn, so it's the easiest thing to check. (Other coding agents like Codex or Cursor also have their own flag as far as I know)
+Claude Code sessions [set `CLAUDECODE=1`](https://code.claude.com/docs/en/env-vars) on everything they spawn, so it's the easiest thing to check. (Other coding agents like Codex or Cursor also have their own flag as far as I know)
 
-The editor line is an important one. `GIT_EDITOR=true` means git never opens an editor, and `GIT_TERMINAL_PROMPT=0` makes git fail instead of asking for a username and password. Then the agent knows what to do with an error.
+The editor line is an important one. [`GIT_EDITOR=true`](https://git-scm.com/book/en/v2/Git-Internals-Environment-Variables) means git never opens an editor, and `GIT_TERMINAL_PROMPT=0` makes git fail instead of asking for a username and password. Then the agent knows what to do with an error.
 
 This has its side effects though. A plain `git commit` without `-m` now aborts because the message is empty and merges and `git rebase --continue` just take git's default message. That's basically what I want from an agent, but I got surprised a couple of times seeing "Merge branch 'main'" commit.
 
@@ -66,7 +66,7 @@ The pager line is more of a backup for me and most of the tools ran without a te
 
 The second block is about keeping my tokens and secrets for myself. Whatever I export in `.zshenv` goes into every agent command, so one `env` madness and my secrets is gonna end up in logs. So mine only get exported only for “human”. And the `else` is important too because when I start Claude Code from my terminal, it inherits everything my shell exported, so the agent's shell has to unset those again.
 
-This is not real security though. My agents run as me, so they can `cat ~/.zshenv` like any other file but here I trust the guardrails and intelligence and consider those cases an edge case and maybe even corner case. But if you should use a sandbox to keep agent away from your secrets.
+This is not real security though. My agents run as me, so they can `cat ~/.zshenv` like any other file but here I trust the guardrails and intelligence and consider those cases an edge case and maybe even corner case. But if you should use a [sandbox](https://code.claude.com/docs/en/sandboxing) to keep agent away from your secrets.
 
 ## `.zprofile`: just PATH
 
@@ -109,9 +109,9 @@ That very first line is the whole trick. If the shell is not interactive or runn
 
 Each half has its own job. The interactive check catches Claude Code's own sourcing, because that shell is not interactive. `IS_AGENT` catches the shells Claude Code opens with a terminal, like those tmux panes. Those are interactive so without it they would load my whole setup, and with it they start fast and stay plain.
 
-Everything below the guard is just for me. oh-my-zsh first, with no theme (Starship dress the prompt for me) and six plugins I use every day, they bring aliases. Most of them don't matter, no agent is going to type `gst` but I do. 
+Everything below the guard is just for me. oh-my-zsh first, with no theme (Starship dress the prompt for me) and six plugins I use every day, they bring aliases. Most of them don't matter, no agent is going to type [`gst`](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git) but I do. 
 
-And I have **samecmd** is how I run commands across projects. Every repo has its own way to start. Same for test and build. With samecmd I don't have to remember which one I'm in. 
+And I have **[samecmd](https://github.com/behnamazimi/samecmd)** is how I run commands across projects. Every repo has its own way to start. Same for test and build. With samecmd I don't have to remember which one I'm in. 
 
 Same with `rm -i`. It's my safety net, and I don't want it to change what `rm` does in an agent's command.
 
@@ -121,17 +121,17 @@ And the `$+commands` checks are there so a half/broken set up doesn't show me a 
 
 | Tool | Why |
 | --- | --- |
-| oh-my-zsh | Plugins, completions and git aliases, just for me |
-| Starship | Fast prompt, same config in any shell |
-| Atuin | Ctrl-R history with directory, exit code and duration |
-| fzf | Ctrl-T for files, Alt-C for folders |
-| zoxide | `z proj` jumps to the folder I meant |
-| ripgrep, fd | Fast search. Claude Code's own search runs on ripgrep |
-| eza, bat | Nicer `ls` and `cat`, under their own names |
-| delta | Readable diffs as my git pager |
-| lazygit | Where I review what the agents changed |
-| mise | Runtime versions per project |
-| samecmd | To run same commands across projects |
+| [oh-my-zsh](https://ohmyz.sh) | Plugins, completions and git aliases, just for me |
+| [Starship](https://starship.rs) | Fast prompt, same config in any shell |
+| [Atuin](https://atuin.sh) | Ctrl-R history with directory, exit code and duration |
+| [fzf](https://github.com/junegunn/fzf) | Ctrl-T for files, Alt-C for folders |
+| [zoxide](https://github.com/ajeetdsouza/zoxide) | `z proj` jumps to the folder I meant |
+| [ripgrep](https://github.com/BurntSushi/ripgrep), [fd](https://github.com/sharkdp/fd) | Fast search. Claude Code's own search runs on ripgrep |
+| [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat) | Nicer `ls` and `cat`, under their own names |
+| [delta](https://github.com/dandavison/delta) | Readable diffs as my git pager |
+| [lazygit](https://github.com/jesseduffield/lazygit) | Where I review what the agents changed |
+| [mise](https://mise.jdx.dev) | Runtime versions per project |
+| [samecmd](https://github.com/behnamazimi/samecmd) | To run same commands across projects |
 
 I have two rules so these stay safe to share with agents.
 
