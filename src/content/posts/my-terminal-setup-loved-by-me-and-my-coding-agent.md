@@ -32,6 +32,8 @@ So I gave each [zsh startup file](https://zsh.sourceforge.io/Doc/Release/Files.h
 - `.zprofile`: for PATH and related stuff.
 - `.zshrc`: for oh-my-zsh and all my personal stuff, behind the guard.
 
+All three live in your home folder, and you don't need to replace yours with mine. Just move things into the target file: secrets and exports to `.zshenv`, PATH to `.zprofile`, and keep the rest of your `.zshrc` as it is, and under the guard line.
+
 ## `.zshenv`: is it me or the agent?
 
 Here is what I put in it. (Explained below the snippet)
@@ -56,7 +58,7 @@ else
 fi
 ```
 
-Claude Code sessions [set `CLAUDECODE=1`](https://code.claude.com/docs/en/env-vars) on everything they spawn, so it's the easiest thing to check. (Other coding agents like Codex or Cursor also have their own flag as far as I know)
+Claude Code sessions [set `CLAUDECODE=1`](https://code.claude.com/docs/en/env-vars) on everything they spawn, so it's the easiest thing to check. (Other coding agents like Codex or Cursor also have their own flag as far as I know. If you use more than one, check them all in the same `if`, mine is `[[ -n "${CLAUDECODE-}${CODEX_SANDBOX-}${CURSOR_AGENT-}${GEMINI_CLI-}" ]]`)
 
 The editor line is an important one. [`GIT_EDITOR=true`](https://git-scm.com/book/en/v2/Git-Internals-Environment-Variables) means git never opens an editor, and `GIT_TERMINAL_PROMPT=0` makes git fail instead of asking for a username and password. Then the agent knows what to do with an error.
 
@@ -98,7 +100,17 @@ source $ZSH/oh-my-zsh.sh
 (( $+commands[atuin] ))    && eval "$(atuin init zsh --disable-up-arrow)"
 (( $+commands[zoxide] ))   && eval "$(zoxide init zsh)"
 (( $+commands[starship] )) && eval "$(starship init zsh)"
-(( $+commands[samecmd] )) && eval "$(samecmd init zsh)"
+(( $+commands[samecmd] ))  && eval "$(samecmd init zsh)"
+
+# Gray suggestions as I type, and colors for the command line
+for f in zsh-autosuggestions/zsh-autosuggestions.zsh zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+  [[ -r /opt/homebrew/share/$f ]] && source /opt/homebrew/share/$f
+done
+
+# fzf finds files with fd and previews them with bat
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+export FZF_CTRL_T_COMMAND=$FZF_DEFAULT_COMMAND
+export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 {}'"
 
 alias ll='eza -l --git --group-directories-first'
 alias rm='rm -i' cp='cp -i' mv='mv -i'
@@ -133,11 +145,20 @@ And the `$+commands` checks are there so a half/broken set up doesn't show me a 
 | [mise](https://mise.jdx.dev) | Runtime versions per project |
 | [samecmd](https://github.com/behnamazimi/samecmd) | To run same commands across projects |
 
+If you want the same set, almost all of it is one Homebrew command, and oh-my-zsh and samecmd have their own installers:
+
+```bash
+brew install starship atuin fzf zoxide ripgrep fd eza bat git-delta lazygit mise zsh-autosuggestions zsh-syntax-highlighting
+# replaces your .zshrc (keeps the old one as .zshrc.pre-oh-my-zsh), so bring your stuff back under the guard
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+curl -fsSL https://github.com/behnamazimi/samecmd/releases/latest/download/install.sh | bash
+```
+
 I have two rules so these stay safe to share with agents.
 
 I never alias over `ls`, `cat`, `grep`, `find` or `cd`. The guard hides my aliases from agents anyway, but I want those commands to work same on servers and in snippets I copy from docs. So eza is `ll` and zoxide is `z`.
 
-And of course env variables win over config. In my global `.gitconfig` I have `core.pager = delta`, and `GIT_PAGER=cat` overrides it in every agent shell. So plain `git diff` stays a normal patch any tool can read with or without a terminal.
+And of course env variables win over config. In my global `.gitconfig` I have `core.pager = delta` (set it with `git config --global core.pager delta`), and `GIT_PAGER=cat` overrides it in every agent shell. So plain `git diff` stays a normal patch any tool can read with or without a terminal.
 
 ## How I check it
 
