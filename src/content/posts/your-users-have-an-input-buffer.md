@@ -3,13 +3,12 @@ title: 'Your Users Have an Input Buffer'
 description: 'AI made shipping faster, but your users still take in a new version at the same speed.'
 order: 80
 created_at: '2026-12-08T12:00:00.000Z'
+image: '/images/posts/your-users-have-an-input-buffer/1.jpeg'
 ---
 
 Everyone's showing off how their fancy model nailed their request in one shot. Amazing! But a one-shot demo isn't a product. A product is something you keep making better, step by step, and AI can make your side of that as fast as you like. The other side is your users, and users have an input buffer.
 
 I mean that almost literally. A buffer holds only so much, and if you send data faster than the other side can process it, the rest gets dropped. The sender can get ten times faster and it changes nothing, because the receiver sets the speed.
-
-![A robot throws gift boxes faster than a person can catch them, so they pile up on the floor](/images/posts/your-users-have-an-input-buffer/1.jpeg)
 
 Your users are the receiver. They can access tons of information and tools these days, but their attention is still limited, and your product shares that buffer with every other app and newsletter they get. Learning a new tool or trusting it enough to change a habit takes time. AI upgraded the sender and left the buffer the same size.
 
