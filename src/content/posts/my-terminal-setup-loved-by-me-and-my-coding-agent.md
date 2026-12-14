@@ -165,7 +165,7 @@ And of course env variables win over config. In my global `.gitconfig` I have `c
 To be honest I don't because the setup is working and why should I. but only for the sake of having a proof this article I wanted to look at my shell the way an agent sees it. If you've followed the steps and want to validate the setup, you can do it with the commands below. The first one prints nothing, and the second one should print `true`.
 
 ```bash
-CLAUDECODE=1 zsh -c 'source ~/.zshrc; alias ll'
+CLAUDECODE=1 zsh -ic 'source ~/.zshrc; alias ll'
 CLAUDECODE=1 zsh -c 'echo $GIT_EDITOR'
 ```
 
