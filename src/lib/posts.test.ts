@@ -79,6 +79,14 @@ describe("getPost", () => {
     expect(p.html).toContain('<a href="/blog">in</a>')
   })
 
+  it("optimizes local raster images and leaves SVG and remote ones alone", async () => {
+    await writeFile(path.join(dir, "images.md"), post("title: Images\ndescription: d\norder: 4\ncreated_at: '2023-01-01T00:00:00.000Z'", "![a](/images/a.jpeg) ![b](/images/b.svg) ![c](https://example.com/c.png)"))
+    const p = await getPost("images", dir)
+    expect(p.html).toMatch(/<img src="\/_next\/image\?url=%2Fimages%2Fa\.jpeg&amp;w=\d+&amp;q=75" srcset="[^"]+" sizes="[^"]+" loading="lazy" decoding="async" alt="a">/)
+    expect(p.html).toContain('<img src="/images/b.svg" alt="b">')
+    expect(p.html).toContain('<img src="https://example.com/c.png" alt="c">')
+  })
+
   it("rejects for an unknown slug", async () => {
     await expect(getPost("missing", dir)).rejects.toThrow()
   })

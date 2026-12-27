@@ -1,4 +1,5 @@
 import type {Code, Root, RootContent} from "mdast"
+import {getImageProps} from "next/image"
 import {remark} from "remark"
 import remarkGfm from "remark-gfm"
 import remarkHtml from "remark-html"
@@ -29,9 +30,19 @@ function highlightCode() {
     }
 }
 
+// Serves local raster images through the Next image optimizer; SVGs and remote images stay as they are.
+function optimizeImages(html: string) {
+    return html.replace(/<img src="(\/images\/[^"]+\.(?:jpe?g|png|webp))"/g, (_, src: string) => {
+        // width and height only satisfy getImageProps; with `sizes` set they don't affect the srcset
+        const {props} = getImageProps({src, alt: "", width: 1344, height: 756, sizes: "(min-width: 768px) 616px, 100vw"})
+        const escape = (value = "") => value.replaceAll("&", "&amp;")
+        return `<img src="${escape(props.src)}" srcset="${escape(props.srcSet)}" sizes="${props.sizes}" loading="lazy" decoding="async"`
+    })
+}
+
 export async function markdownToHtml(markdown: string) {
     // sanitize is off so the highlighted HTML survives; posts are our own files in the repo, not user input.
     const result = await remark().use(remarkGfm).use(highlightCode).use(remarkHtml, {sanitize: false}).process(markdown)
     // Links leaving the site open in a new tab.
-    return result.toString().replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener noreferrer"')
+    return optimizeImages(result.toString()).replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener noreferrer"')
 }

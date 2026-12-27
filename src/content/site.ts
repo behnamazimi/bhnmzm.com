@@ -1,5 +1,5 @@
 export const site = {
-  url: "https://www.bhnmzm.com",
+  url: "https://bhnmzm.com",
   title: "Behnam Azimi",
   tagline: "Software Engineer",
   description: "The personal website of Behnam Azimi, a software engineer from Amsterdam.",
