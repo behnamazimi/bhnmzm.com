@@ -1,0 +1,23 @@
+name: post-loves
+description: Readers who loved each blog post
+query: |
+  -- one love per network: visitors with the same ip_hash (see posthog/hash-love-ip.hog) count once
+  SELECT slug, count(DISTINCT if(last_event = 'post_loved', network, NULL)) AS loves
+  FROM (
+    SELECT
+      properties.slug AS slug,
+      person_id,
+      argMax(event, timestamp) AS last_event,
+      argMax(coalesce(nullIf(toString(properties.ip_hash), ''), toString(person_id)), timestamp) AS network,
+      min(created_at) AS first_seen
+    FROM events
+    WHERE event IN ('post_loved', 'post_unloved')
+    GROUP BY slug, person_id
+  )
+  GROUP BY slug
+  -- oldest first, so a flood of made-up slugs can't push real posts past the limit
+  ORDER BY min(first_seen)
+  LIMIT 1000
+materialization:
+  enabled: true
+  schedule: 1hour

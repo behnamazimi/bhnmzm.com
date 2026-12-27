@@ -1,9 +1,11 @@
 import type {Metadata} from "next"
 import Image from "next/image"
 import Link from "next/link"
+import {LoveButton} from "@/components/LoveButton"
 import {Prose} from "@/components/Prose"
 import {focusRing} from "@/components/focus"
 import {formatDate} from "@/lib/dates"
+import {getLoves} from "@/lib/loves"
 import {pageMetadata} from "@/lib/metadata"
 import {getAllPosts, getPost} from "@/lib/posts"
 
@@ -23,7 +25,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({params}: Props) {
     const {slug} = await params
-    const post = await getPost(slug)
+    const [post, loves] = await Promise.all([getPost(slug), getLoves()])
 
     return (
         <article className="mx-auto max-w-[680px] px-8 pb-24 pt-10">
@@ -40,7 +42,10 @@ export default async function BlogPostPage({params}: Props) {
                 )}
             </header>
             <Prose html={post.html}/>
-            <Link href="/blog" className={`mt-12 inline-flex min-h-11 items-center font-semibold text-ink hover:text-accent ${focusRing}`}>← all writing</Link>
+            <div className="mt-12 flex items-center justify-between">
+                <Link href="/blog" className={`inline-flex min-h-11 items-center font-semibold text-ink hover:text-accent ${focusRing}`}>← all writing</Link>
+                <LoveButton slug={slug} count={loves[slug] ?? 0}/>
+            </div>
         </article>
     )
 }

@@ -91,6 +91,11 @@
   --animate-floatup: floatup 2.4s ease-out both;
   --animate-scribble: scribble .22s ease-in-out infinite alternate;
   --animate-fade: fade .35s ease both;
+  --animate-beat: beat .9s cubic-bezier(.3, 0, .3, 1) both;
+  --animate-ripple: ripple 1.3s cubic-bezier(.1, .7, .3, 1) both;
+  --animate-ray: ray .75s ease-out .12s both;
+  --animate-drift: drift 3.4s cubic-bezier(.2, .6, .4, 1) both;
+  --animate-sway: sway .95s ease-in-out 6 alternate both;
 
   @keyframes morph {
     0%, 100% { border-radius: 58% 42% 55% 45% / 50% 55% 45% 50%; }
@@ -131,6 +136,34 @@
   @keyframes fade {
     from { opacity: 0; }
     to { opacity: 1; }
+  }
+  /* love reaction */
+  @keyframes beat {
+    15% { transform: scale(.72, .62); }
+    38% { transform: scale(1.5, 1.6) rotate(-10deg); }
+    55% { transform: scale(.94, .9) rotate(4deg); }
+    72% { transform: scale(1.18) rotate(-3deg); }
+    100% { transform: none; }
+  }
+  @keyframes ripple {
+    from { opacity: .85; transform: scale(.3); border-radius: 58% 42% 55% 45% / 50% 55% 45% 50%; }
+    50% { border-radius: 45% 55% 40% 60% / 58% 42% 58% 42%; }
+    to { opacity: 0; transform: scale(3) rotate(50deg); border-radius: 52% 48% 62% 38% / 44% 60% 40% 56%; }
+  }
+  @keyframes ray {
+    from { opacity: 1; stroke-dashoffset: 1; }
+    45% { opacity: 1; stroke-dashoffset: 0; }
+    to { opacity: 0; stroke-dashoffset: -1; }
+  }
+  @keyframes drift {
+    from { opacity: 0; transform: scale(.2); }
+    12% { opacity: 1; }
+    65% { opacity: 1; }
+    to { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+  }
+  @keyframes sway {
+    from { transform: translateX(-8px) rotate(-16deg); }
+    to { transform: translateX(8px) rotate(16deg); }
   }
 }
 

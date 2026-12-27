@@ -1,0 +1,12 @@
+// Runs in PostHog before an event is stored: love events keep a keyed hash of the IP, never the IP.
+let returnEvent := event
+let ip := event.properties?.$ip
+returnEvent.properties.ip_hash := null
+if (notEmpty(ip)) {
+    // an IPv6 device keeps changing the last half of its address, so only the network half counts
+    let parts := splitByString(':', ip)
+    let network := length(parts) > 4 ? concat(parts[1], ':', parts[2], ':', parts[3], ':', parts[4]) : ip
+    returnEvent.properties.ip_hash := sha256HmacChainHex([inputs.key, network])
+}
+returnEvent.properties.$ip := null
+return returnEvent

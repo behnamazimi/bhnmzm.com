@@ -1,5 +1,6 @@
 export {Clarinet} from "./Clarinet"
 export {CommandKey} from "./CommandKey"
+export {Heart} from "./Heart"
 export {MiyaSitting} from "./MiyaSitting"
 export {MiyaWalking} from "./MiyaWalking"
 export {RedPen} from "./RedPen"
