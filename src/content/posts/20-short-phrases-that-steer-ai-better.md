@@ -14,7 +14,9 @@ Being an expert means having the right mindset, and the language to express it. 
 
 The words carry the mindset, so when we learn the phrases, we start to think that way too. And since AI learned from millions of experts, it already understands this language. We just need to speak it back.
 
-So I though why shouldn't I prepare a list of phrases that will help communicate better with our agents (and with people too)? Below you'll find 20 phrases to steer AI better. I'm sure they are gonna be your new superpowers:
+So I though why shouldn't I prepare a list of phrases that will help communicate better with our agents (and with people too)? 
+
+Below you'll find 20 phrases to steer AI better, categorized in 5 groups to make them easier to consume. I'm sure they are gonna be your new superpowers:
 
 ## Where to focus
 
