@@ -92,7 +92,7 @@ describe("relayView", () => {
 
     it("lays the narrow stage out separately", () => {
         const v = relayView(initialRelay, notes)
-        expect(v.agents.planner.spots.narrow).toEqual([25, 12])
+        expect(v.agents.planner.spots.narrow).toEqual([21, 12])
         expect(v.slip.spots.narrow).toEqual([30, 30])
     })
 

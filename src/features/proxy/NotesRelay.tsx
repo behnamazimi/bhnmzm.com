@@ -15,7 +15,7 @@ const AGENTS: {id: AgentId, dot: string, shadow: string}[] = [
     {id: "reviewer", dot: "bg-peach", shadow: "var(--color-peach)"},
 ]
 
-const AGENT = "absolute z-[1] w-[clamp(100px,21cqw,210px)] rounded-[10px] border-2 border-ink bg-card shadow-[5px_5px_0_var(--sh)] transition-[transform,box-shadow,background-color] duration-300 [transform:translate(-50%,-50%)]"
+const AGENT = "absolute z-[1] w-[40cqw] sm:w-[clamp(100px,21cqw,210px)] rounded-[10px] border-2 border-ink bg-card shadow-[5px_5px_0_var(--sh)] transition-[transform,box-shadow,background-color] duration-300 [transform:translate(-50%,-50%)]"
 const AGENT_ACTIVE = "shadow-[9px_9px_0_var(--sh)] [transform:translate(-50%,-50%)_translateY(-6px)]"
 // left/top come from per-layout custom properties: phone layout by default, wide from `sm`.
 const PLACED = "left-(--nl) top-(--nt) sm:left-(--wl) sm:top-(--wt)"
@@ -96,7 +96,7 @@ export function NotesRelay({notes}: {notes: ProxyNote[]}) {
 
                 {/* A new key per note makes each one appear at its source instead of flying back across the stage; until the stage is on screen the key holds, so the first note streams in when it's seen. */}
                 <div key={playing ? state.index : -1}
-                     className={`absolute z-[4] w-[clamp(148px,42cqw,240px)] sm:w-[clamp(148px,24cqw,240px)] animate-fade rounded border-2 border-ink bg-card px-3.5 py-3 transition-[left,top,transform,box-shadow] duration-1000 ease-[cubic-bezier(.65,0,.35,1)] ${view.leg ? "shadow-[8px_10px_0_var(--color-yellow)]" : "shadow-[4px_4px_0_var(--color-yellow)]"} ${PLACED}`}
+                     className={`absolute z-[4] w-[58cqw] sm:w-[clamp(148px,24cqw,240px)] animate-fade rounded border-2 border-ink bg-card px-3.5 py-3 transition-[left,top,transform,box-shadow] duration-1000 ease-[cubic-bezier(.65,0,.35,1)] ${view.leg ? "shadow-[8px_10px_0_var(--color-yellow)]" : "shadow-[4px_4px_0_var(--color-yellow)]"} ${PLACED}`}
                      style={{...place(view.slip.spots), transform: `translate(-50%, -50%) rotate(${view.slip.rotation}deg) scale(${view.leg ? 1.04 : 1})`}}>
                     <div className={`font-mono text-xs leading-[1.45] @md:text-sm ${view.slip.edited ? "text-muted line-through decoration-red-pen decoration-2" : ""}`}>
                         {/* words stream in like an agent's output */}

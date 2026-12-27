@@ -32,7 +32,7 @@ export const LAYOUTS: Layout[] = ["wide", "narrow"]
 /** Agent windows, Behnam and the slip's resting point, as percentages of the stage. */
 export const SPOTS: Record<Layout, Record<AgentId, Spot>> = {
     wide: {planner: [16, 20], coder: [84, 20], reviewer: [84, 82]},
-    narrow: {planner: [25, 12], coder: [75, 12], reviewer: [50, 90]},
+    narrow: {planner: [21, 12], coder: [79, 12], reviewer: [50, 90]},
 }
 /** Where the slip waits beside each agent: in open space, clear of every window and of Behnam. */
 export const REST: Record<Layout, Record<AgentId, Spot>> = {
