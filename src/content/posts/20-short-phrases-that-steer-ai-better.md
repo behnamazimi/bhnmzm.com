@@ -8,50 +8,70 @@ image: '/images/posts/20-short-phrases-that-steer-ai-better/cover.webp'
 
 Think about how we usually ask our agents to fix a bug. Most of the time we just say "fix this" with minimum context, and we get it fixed. But if we say "go upstream and fix this", it asks for the cause, so the same bug doesn't come back next week.
 
-We're using the same AI models as the best engineer we know. Why they get better results than we do? Because they know what to say and when to say it.
+We're using the same AI models as the best engineer we know. Why do they get better results than we do? Because they know what to say and when to say it.
 
-Being an expert means having the right mindset, and the language to express it. When a pilot says "go around", the whole crew knows the landing is off and they know what to do next, because of years oftraining and experience.
+Being an expert means having the right mindset, and the language to express it. When a pilot says "go around", the whole crew knows the landing is off and they know what to do next, because of years of training and experience.
 
 The words carry the mindset, so when we learn the phrases, we start to think that way too. And since AI learned from millions of experts, it already understands this language. We just need to speak it back.
 
-So I though why shouldn't I prepare a list of phrases that will help communicate better with our agents (and with people too)? 
+So I thought, why shouldn't I prepare a list of phrases that will help communicate better with our agents (and with people too)? 
 
 Below you'll find 20 phrases to steer AI better, categorized in 5 groups to make them easier to consume. I'm sure they are gonna be your new superpowers:
 
 ## Where to focus
 
-1. **Zoom out.** Question the goal, not just the task. Try "Zoom out. Does this feature need to exist at all?"
-2. **Go upstream.** When the same problem keeps coming back, get it fixed where it starts. "Go upstream. Why is this value null in the first place?"
-3. **Work backwards.** Start from the end result and keep only the steps that lead there, like "We launch on March 1. Work backwards and give me weekly goals."
-4. **First principles.** Forget how it's usually done. If you ask "Think from first principles. What does onboarding really need?", AI has to build the answer from what you know is true.
-5. **Invert the problem.** While you're still designing something, ask how you would cause the thing you're trying to avoid, then do the opposite. "Invert the problem. How would we make users quit on day one?"
+1. **Zoom out.** Check the goal before you work on the task.\
+   *"Zoom out. Does this feature need to exist at all?"*
+2. **Go upstream.** When the same problem keeps coming back, fix it where it starts.\
+   *"Go upstream. Why is this value null in the first place?"*
+3. **Work backwards.** Start with the result you want and keep only the steps that get you there.\
+   *"We launch on March 1. Work backwards and give me weekly goals."*
+4. **First principles.** Forget how everyone else does it. Start from what you know is true.\
+   *"Think from first principles. What does onboarding really need?"*
+5. **Invert the problem.** Ask how you'd make it fail, then do the opposite.\
+   *"Invert the problem. How would we make users quit on day one?"*
 
 ## How much to do
 
-6. **80/20 it.** A small part of the work often gives you most of the result, so ask for that part first. "80/20 this. Which two fixes would speed up the page the most?"
-7. **Strip it to the bones.** If it still works without it, cut it. The prompt can be as short as "Strip this landing page to the bones."
-8. **Don't reinvent the wheel.** Use what exists. "Add date picking, but don't reinvent the wheel."
-9. **Find the bottleneck.** One slow step can hold back everything else, so fix that one before you touch the rest. "Find the bottleneck in my signup flow. Where do most people get stuck?"
-10. **Timebox it.** Decide when to stop before you start, as in "Timebox this to three attempts, then tell me what you learned."
+6. **80/20 it.** A small part of the work often gives you most of the result. Do that part first.\
+   *"80/20 this. Which two fixes would speed up the page the most?"*
+7. **Strip it to the bones.** If it still works without something, cut it.\
+   *"Strip this landing page to the bones."*
+8. **Don't reinvent the wheel.** Agents love writing things from scratch, even when you already have a package for it.\
+   *"We need a date picker. Don't reinvent the wheel."*
+9. **Find the bottleneck.** One slow step can hold up everything else. Fix that one first.\
+   *"Find the bottleneck in my signup flow. Where do most people give up?"*
+10. **Timebox it.** Agents don't know when to give up, so tell them.\
+    *"Timebox this to three attempts. If it still fails, tell me what you learned."*
 
 ## How careful to be
 
-11. **Leave the door open.** Some choices are hard to undo, and this is how you avoid them. You can say "Use Stripe for now. Leave the door open for other providers, but don't build for them yet."
-12. **Measure twice, cut once.** Check everything before a step you can't take back. Before a migration, that's "Measure twice, cut once. Show me what will change before you run it."
+11. **Leave the door open.** Some choices are hard to undo. Pick one you can change later.\
+    *"Use Stripe for now, but leave the door open for other providers. Don't build for them yet."*
+12. **Measure twice, cut once.** Check before you do something you can't take back.\
+    *"Measure twice, cut once. Show me what this migration will change before you run it."*
 
 ## How to test an idea
 
-13. **Poke holes in it.** Share your plan, add "Poke holes in it", and AI will look for what breaks the idea, not for reasons to like it.
-14. **Steelman it.** Argue the other side so well that its own fans would agree. If you want to rewrite something, ask AI to "steelman keeping the old code" first.
-15. **Do a pre-mortem.** Take a plan you already have, assume it failed, then explain why. "It's six months later and this launch flopped. Do a pre-mortem."
-16. **Think second-order.** Every change causes other changes, and this makes AI follow them. "We're making the free plan unlimited. Think second-order. What happens after people get used to it?"
+13. **Poke holes in it.** Find out what's wrong with your plan before you start building it.\
+    *"Here's my launch plan. Poke holes in it."*
+14. **Steelman it.** Make the best case for the other side, even if you don't agree with it.\
+    *"Before we rewrite this, steelman keeping the old code."*
+15. **Do a pre-mortem.** Pretend the plan already failed, then work out why.\
+    *"It's six months later and this launch flopped. Do a pre-mortem."*
+16. **Think second-order.** The first effect is easy to see. Ask about the one after it.\
+    *"We're making the free plan unlimited. Think second-order. What happens once people get used to it?"*
 
 ## How to move
 
-17. **Fail fast.** First test the part that could kill the idea, while quitting is still cheap. For a new integration, that's "Fail fast. Prove the API can do this before building any UI."
-18. **Shift left.** Move the check to the earliest point where it could catch the problem. After a bug, say "Fix this and shift left. Add a check that would have caught it before me."
-19. **Trust, but verify.** Let AI do the work, but ask for proof. "You said all tests pass. Trust, but verify. Show me the output."
-20. **Close the loop.** It's not done until the result gets back to where it started, so ask AI to "close the loop. Try the steps from the bug report again and tell me if it's gone."
+17. **Fail fast.** Test the part that could kill the idea first, while it's still cheap to quit.\
+    *"We want to sync with their calendar. Fail fast and prove their API allows it before we build any UI."*
+18. **Shift left.** Catch problems as early as you can.\
+    *"Fix this bug and shift left. Add a check that would've caught it before I did."*
+19. **Trust, but verify.** AI says "done" a lot. Ask for proof.\
+    *"You said all tests pass. Trust, but verify. Show me the output."*
+20. **Close the loop.** It's not fixed until you've checked that the problem is gone.\
+    *"Close the loop. Run the steps from the bug report again and tell me if it still happens."*
 
 ## Your turn
 
