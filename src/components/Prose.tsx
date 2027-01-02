@@ -16,6 +16,7 @@ const PROSE = [
     "prose-code:rounded prose-code:bg-sunk prose-code:px-1 prose-code:font-mono prose-code:text-[.9em] prose-code:before:content-none prose-code:after:content-none",
     "prose-pre:border-2 prose-pre:border-ink prose-pre:pr-12 prose-pre:font-mono prose-pre:[&_code]:bg-transparent prose-pre:[&_code]:p-0",
     "prose-img:rounded-[14px] prose-img:border-2 prose-img:border-ink",
+    "prose-video:w-full prose-video:rounded-[14px] prose-video:border-2 prose-video:border-ink",
 ].join(" ")
 
 export function Prose({html}: {html: string}) {
